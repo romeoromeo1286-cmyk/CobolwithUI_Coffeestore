@@ -2,14 +2,14 @@
 
 :root {
   color-scheme: light;
-  --paper: #f6f3eb;
-  --ink: #282c25;
-  --muted: #73766c;
-  --line: #deddd2;
-  --green: #355c45;
-  --green-dark: #294936;
-  --rust: #b8593d;
-  --card: #fffefa;
+  --paper: #faf7f2;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e2e0da;
+  --green: #1e3a8a;
+  --green-dark: #172c6b;
+  --rust: #c8102e;
+  --card: #ffffff;
   font-family: 'DM Sans', sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -268,3 +268,13 @@ footer { min-height: 55px; display: flex; align-items: center; justify-content: 
   .add-button { grid-column: 2; justify-self: start; padding: 7px 10px; }
   footer { padding: 0 20px; }
 }
+/* Daily Dose Matcha theme */
+.topbar { border-bottom: 3px solid var(--rust); }
+.intro { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; }
+.intro .learning-intro { margin: 0; font-size: 15px; }
+h1 { color: var(--green); }
+.product-meta span:first-child { color: var(--rust); font-weight: 500; }
+.basket { border-top: 3px solid var(--green); }
+.basket-count, .reset-button:hover:not(:disabled) { background: #e0e7ff; }
+.learning-step:nth-child(2) { border-color: var(--rust); }
+.learning-step:nth-child(3) { border-color: var(--green-dark); }
