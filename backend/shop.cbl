@@ -14,6 +14,7 @@ working-storage section.
       10 item-price pic 9(8).
       10 item-stock pic 9(6).
       10 remaining-stock pic 9(6).
+      10 line-total pic 9(14).
 
 procedure division.
 main.
@@ -50,10 +51,13 @@ main.
         end-if
         compute remaining-stock(item-index) =
             item-stock(item-index) - item-quantity(item-index)
-        compute total-cents = total-cents +
+        compute line-total(item-index) =
             item-quantity(item-index) * item-price(item-index)
+        compute total-cents = total-cents + line-total(item-index)
     end-perform
 
     display "OK|" remaining-stock(1) "|" remaining-stock(2) "|"
-        remaining-stock(3) "|" total-cents
+        remaining-stock(3) "|" total-cents "|"
+        line-total(1) "|" line-total(2) "|" line-total(3)
     stop run.
+    

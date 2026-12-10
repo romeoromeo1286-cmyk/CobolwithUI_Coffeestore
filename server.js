@@ -128,7 +128,7 @@ async function performCheckout(body) {
     return { status: 409, body: { error: output.slice('ERROR|'.length) } };
   }
 
-  const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})$/.exec(output);
+    const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})\|(\d{14})\|(\d{14})\|(\d{14})$/.exec(output);
   if (!result) {
     return {
       status: 502,
@@ -138,20 +138,21 @@ async function performCheckout(body) {
 
   const newStocks = result.slice(1, 4).map(Number);
   const totalCents = Number(result[4]);
+  const lineTotals = result.slice(5, 8).map(Number);
   if (orderItems.some((item, index) => newStocks[index] !== item.stock - item.quantity)) {
     return { status: 502, body: { error: 'COBOL returned inconsistent stock values.' } };
   }
 
   products = products.map((product, index) => ({ ...product, stock: newStocks[index] }));
   const receiptItems = orderItems
-    .filter((item) => item.quantity > 0)
-    .map((item) => ({
+    .map((item, index) => ({
       id: item.id,
       name: item.name,
       quantity: item.quantity,
       priceCents: item.priceCents,
-      lineTotalCents: item.quantity * item.priceCents,
-    }));
+      lineTotalCents: lineTotals[index],
+    }))
+    .filter((item) => item.quantity > 0);
 
   return {
     status: 200,
