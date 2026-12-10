@@ -13,9 +13,9 @@ const contentTypes = {
 };
 
 const startingProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8 },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12 },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20 },
+  { id: 'iced-matcha-latte', name: 'Ceremonial Iced Matcha Latte', priceCents: 18500, stock: 30 },
+  { id: 'strawberry-matcha-cloud', name: 'Strawberry Matcha Cloud', priceCents: 21000, stock: 25 },
+  { id: 'matcha-basque-cheesecake', name: 'Matcha Burnt Basque Cheesecake', priceCents: 24500, stock: 12 },
 ];
 let products = startingProducts.map((product) => ({ ...product }));
 let checkoutQueue = Promise.resolve();

@@ -1,7 +1,12 @@
+function tileImage(emoji, color) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${color}"/><text x="50%" y="54%" font-size="140" text-anchor="middle" dominant-baseline="middle">${emoji}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
 const previewProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8, image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=300&q=80', description: 'A little ritual, made at home.' },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12, image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=300&q=80', description: 'Hand-finished stoneware.' },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20, image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=300&q=80', description: 'A bright, balanced house roast.' },
+  { id: 'iced-matcha-latte', name: 'Ceremonial Iced Matcha Latte', priceCents: 18500, stock: 30, image: tileImage('🍵', '#1E3A8A'), description: 'Stone-ground ceremonial matcha over cold milk and ice.' },
+  { id: 'strawberry-matcha-cloud', name: 'Strawberry Matcha Cloud', priceCents: 21000, stock: 25, image: tileImage('🍓', '#C8102E'), description: 'Fresh strawberry purée under a fluffy matcha foam.' },
+  { id: 'matcha-basque-cheesecake', name: 'Matcha Burnt Basque Cheesecake', priceCents: 24500, stock: 12, image: tileImage('🍰', '#1E3A8A'), description: 'Caramelized outside, creamy matcha center.' },
 ];
 
 let products = previewProducts.map((product) => ({ ...product }));
@@ -21,7 +26,7 @@ const previewNotice = document.querySelector('#preview-notice');
 const receipt = document.querySelector('#receipt');
 
 function formatMoney(cents) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
+  return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(cents / 100);
 }
 
 function renderProducts() {
