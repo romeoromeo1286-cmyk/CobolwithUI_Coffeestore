@@ -4,11 +4,10 @@ function tileImage(emoji, color) {
 }
 
 const previewProducts = [
-  { id: 'iced-matcha-latte', name: 'Ceremonial Iced Matcha Latte', priceCents: 18500, stock: 30, image: tileImage('🍵', '#1E3A8A'), description: 'Stone-ground ceremonial matcha over cold milk and ice.' },
-  { id: 'strawberry-matcha-cloud', name: 'Strawberry Matcha Cloud', priceCents: 21000, stock: 25, image: tileImage('🍓', '#C8102E'), description: 'Fresh strawberry purée under a fluffy matcha foam.' },
-  { id: 'matcha-basque-cheesecake', name: 'Matcha Burnt Basque Cheesecake', priceCents: 24500, stock: 12, image: tileImage('🍰', '#1E3A8A'), description: 'Caramelized outside, creamy matcha center.' },
+  { id: 'iced-matcha-latte', name: 'Ceremonial Iced Matcha Latte', priceCents: 18500, stock: 30, image: '/latte.jpg', description: 'Stone-ground ceremonial matcha over cold milk and ice.' },
+  { id: 'strawberry-matcha-cloud', name: 'Strawberry Matcha Cloud', priceCents: 21000, stock: 25, image: '/strawberry.jpg', description: 'Fresh strawberry purée under a fluffy matcha foam.' },
+  { id: 'matcha-basque-cheesecake', name: 'Matcha Burnt Basque Cheesecake', priceCents: 24500, stock: 12, image: '/cheesecake.jpg', description: 'Caramelized outside, creamy matcha center.' },
 ];
-
 let products = previewProducts.map((product) => ({ ...product }));
 const startingStock = new Map(previewProducts.map((product) => [product.id, product.stock]));
 const basket = new Map();
