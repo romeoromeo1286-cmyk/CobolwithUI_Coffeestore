@@ -278,3 +278,22 @@ h1 { color: var(--green); }
 .basket-count, .reset-button:hover:not(:disabled) { background: #e0e7ff; }
 .learning-step:nth-child(2) { border-color: var(--rust); }
 .learning-step:nth-child(3) { border-color: var(--green-dark); }
+
+/* Hero banner */
+.intro {
+  margin-top: 24px;
+  padding: 48px 40px;
+  min-height: 250px;
+  border-bottom: none;
+  border-radius: 14px;
+  color: #fff;
+  background:
+    linear-gradient(120deg, rgba(30, 58, 138, 0.92) 0%, rgba(30, 58, 138, 0.75) 55%, rgba(200, 16, 46, 0.8) 100%),
+    url('/latte.jpg') center / cover;
+}
+.intro h1 { color: #fff; }
+.intro .learning-intro { color: rgba(255, 255, 255, 0.9); }
+
+@media (max-width: 760px) {
+  .intro { padding: 32px 22px; }
+}
